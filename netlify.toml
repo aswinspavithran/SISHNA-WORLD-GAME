@@ -1,0 +1,7 @@
+# Netlify deploys the repo as-is: the game bundle (scripts/bundle.js) is
+# prebuilt and committed, so no build step is required on Netlify.
+# If you edit files under src/, run "npm run build" locally and commit the
+# regenerated scripts/bundle.js.
+[build]
+  publish = "."
+  command = "echo 'Static deploy: prebuilt scripts/bundle.js is committed.'"
