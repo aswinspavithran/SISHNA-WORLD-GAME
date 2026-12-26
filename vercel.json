@@ -1,7 +1,8 @@
 {
   "rewrites": [
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/bundle.js", "destination": "/bundle.js" },
-    { "source": "/((?!.+\\..+).*)", "destination": "/index.html" }
+    {
+      "source": "/bundle.js",
+      "destination": "/scripts/bundle.js"
+    }
   ]
 }
