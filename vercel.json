@@ -3,6 +3,10 @@
     {
       "source": "/bundle.js",
       "destination": "/scripts/bundle.js"
+    },
+    {
+      "source": "/dist/bundle.js",
+      "destination": "/scripts/bundle.js"
     }
   ]
 }
