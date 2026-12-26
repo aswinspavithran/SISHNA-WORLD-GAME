@@ -1,0 +1,13 @@
+{
+  "name": "sishna-world-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SISHNA-WORLD — a 3D browser world game",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
