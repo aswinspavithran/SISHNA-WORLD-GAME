@@ -174,6 +174,7 @@ import {
 } from './worlds/birthday_island/birthdayScene';
 import { sampleBirthdayWalkableY } from './worlds/birthday_island/birthdayTerrain';
 import { ImmersiveHudController } from './immersiveHudMode';
+import { DriveControlsController } from './driveControlsUI';
 import { setHudLayoutContext } from './hudLayoutManager';
 import { SishnaUI } from './ui';
 import { verifyDeveloperLogin, verifyPlayerLogin } from './auth';
@@ -776,6 +777,18 @@ async function bootstrap(): Promise<void> {
       orientationFullscreen.syncFromBrowser();
     }
   });
+
+  // On-screen drive pad (lower-left): appears automatically whenever Sishna
+  // is driving or riding anything, across every world and vehicle system.
+  const driveControls = new DriveControlsController(() => {
+    const vehicleName = worldVehicleSystem.getActiveVehicleName();
+    if (vehicleName) return vehicleName;
+    if (harbourScene?.isRidingHorse()) return 'Horse';
+    if (mansionScene?.isDrivingCar()) return 'Mansion Luxury Car';
+    if (neonCityScene?.isDrivingVehicle()) return 'Neon Vehicle';
+    return null;
+  });
+  driveControls.start();
   let activeModal: LobbyModal = 'none';
   let devBypassUnlocks = false;
   let paused = false;

@@ -123,6 +123,8 @@ export interface IslandArrivalHarbourHandle {
   performHorseAction(action: HorseCareAction, horseId?: string): boolean;
   setHorseGait(gait: HorseGait): void;
   dismountHorse(): boolean;
+  /** True while Sishna is mounted on (or transitioning onto) a harbour horse. */
+  isRidingHorse(): boolean;
   exitBinoculars(): boolean;
   orderRestaurantDish(dishId: RestaurantDishId): boolean;
   setHorseAudioHooks(hooks: HorseAudioHooks): void;
@@ -2076,6 +2078,8 @@ export function buildIslandArrivalHarbourScene(
     },
 
     dismountHorse: startDismountHorse,
+
+    isRidingHorse: () => Boolean(mountedHorse || mountTransition),
 
     exitBinoculars,
 

@@ -77,6 +77,8 @@ export interface MansionPlayableHandle {
   returnYachtToDock(): void;
   enterCar(): boolean;
   exitCar(): boolean;
+  /** True while Sishna is driving the mansion luxury car. */
+  isDrivingCar(): boolean;
   setMoveInput(x: number, z: number, run?: boolean): void;
   adjustCameraOrbit(dx: number, dy: number): void;
   adjustCameraZoom(delta: number): void;
@@ -1224,6 +1226,8 @@ export function buildSishnasMansionPlayableScene(
     },
     enterCar,
     exitCar,
+
+    isDrivingCar: () => luxuryCar.isDriving,
     setMoveInput(x, z, run = false) {
       touchMoveX = x;
       touchMoveZ = z;

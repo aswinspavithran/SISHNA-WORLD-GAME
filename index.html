@@ -6765,16 +6765,151 @@
     .hud-util-btn:active {
       transform: scale(0.96);
     }
+    /* HIDE UI sits at the vertical middle of the right edge so the Netlify
+       badge (bottom-right corner) never covers it */
     .hud-util-btn--hide {
       position: fixed;
-      bottom: var(--safe-bottom);
+      top: 50%;
       right: var(--safe-right);
+      translate: 0 -50%;
     }
     .hud-util-btn--restore {
       position: fixed;
       top: var(--safe-top);
       right: var(--safe-right);
       border-color: rgba(255, 224, 150, 0.72);
+    }
+
+    /* ==================== On-screen Drive Controls (lower-left) ==================== */
+    /* Appears automatically while driving/riding any vehicle. Positioned just
+       right of the left HUD rail column so nothing ever overlaps. */
+    .drive-pad {
+      position: fixed;
+      left: calc(var(--safe-left) + var(--hud-rail-width) + 14px);
+      bottom: calc(var(--safe-bottom) + 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      pointer-events: none;
+    }
+    .drive-pad__title {
+      pointer-events: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 196, 100, 0.5);
+      background: linear-gradient(155deg, rgba(22, 18, 44, 0.85), rgba(13, 11, 28, 0.9));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffe9b8;
+      font-family: 'SishnaSans', system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      max-width: 62vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drive-pad__cross {
+      display: grid;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 58px);
+      gap: 7px;
+    }
+    .drive-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(242, 196, 100, 0.5);
+      background: linear-gradient(155deg, rgba(22, 18, 44, 0.86), rgba(13, 11, 28, 0.92));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff5de;
+      font-family: 'SishnaSans', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .drive-btn--up {
+      grid-column: 2;
+      grid-row: 1;
+      border-radius: 18px 18px 9px 9px;
+    }
+    .drive-btn--left {
+      grid-column: 1;
+      grid-row: 2;
+      border-radius: 18px 9px 9px 18px;
+    }
+    .drive-btn--down {
+      grid-column: 2;
+      grid-row: 2;
+      border-radius: 9px;
+    }
+    .drive-btn--right {
+      grid-column: 3;
+      grid-row: 2;
+      border-radius: 9px 18px 18px 9px;
+    }
+    .drive-btn--pressed {
+      transform: scale(0.93);
+      border-color: rgba(255, 224, 138, 0.95);
+      background: linear-gradient(155deg, rgba(70, 52, 128, 0.95), rgba(34, 24, 74, 0.97));
+    }
+    .drive-pad__row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .drive-btn--mini {
+      width: 46px;
+      min-height: 46px;
+      font-size: 17px;
+      border-radius: 14px;
+    }
+    .drive-btn--exit {
+      min-height: 46px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border-radius: 14px;
+      border-color: rgba(255, 155, 165, 0.6);
+      background: linear-gradient(155deg, rgba(104, 28, 44, 0.9), rgba(56, 16, 30, 0.94));
+    }
+    @media (max-width: 960px), (max-height: 500px) {
+      .drive-pad {
+        left: calc(var(--safe-left) + var(--hud-rail-width) + 8px);
+        bottom: calc(var(--safe-bottom) + 10px);
+        gap: 7px;
+      }
+      .drive-pad__cross {
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(2, 50px);
+        gap: 6px;
+      }
+      .drive-btn {
+        font-size: 17px;
+      }
+      .drive-btn--mini {
+        width: 40px;
+        min-height: 40px;
+        font-size: 15px;
+      }
+      .drive-btn--exit {
+        min-height: 40px;
+        padding: 0 11px;
+        font-size: 11px;
+      }
     }
 
     /* Upper-Right Square Minimap (shared geometry with right rail & top-right utility zone) */
@@ -6922,6 +7057,7 @@
     body.immersive-hud-hidden #walk-together-bar-root,
     body.immersive-hud-hidden #birthday-letter-btn-root,
     body.immersive-hud-hidden #fullscreen-return-btn-root,
+    body.immersive-hud-hidden #drive-controls-root,
     body.immersive-hud-hidden #toast,
     body.immersive-hud-hidden .npc-name-label-layer {
       display: none !important;
@@ -6937,6 +7073,7 @@
     body.universal-wardrobe-open #walk-together-btn-root,
     body.universal-wardrobe-open #birthday-letter-btn-root,
     body.universal-wardrobe-open #fullscreen-return-btn-root,
+    body.universal-wardrobe-open #drive-controls-root,
     body.universal-wardrobe-open #world-map-nav-hud-root,
     body.universal-wardrobe-open #immersive-hud-toggle-root {
       display: none !important;

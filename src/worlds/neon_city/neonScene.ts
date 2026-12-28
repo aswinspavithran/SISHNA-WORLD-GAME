@@ -51,6 +51,8 @@ export interface NeonCityPlayableHandle {
   redeemArcadePrize(prizeName: string, cost: number): boolean;
   activateMetroPass(): void;
   exitVehicleOrView(): void;
+  /** True while Sishna is driving the race car or riding a pedal boat. */
+  isDrivingVehicle(): boolean;
   resetActiveRaceCar(): void;
   setMoveInput(x: number, z: number, run?: boolean): void;
   adjustCameraOrbit(dx: number, dy: number): void;
@@ -784,6 +786,8 @@ export function buildNeonCityPlayableScene(
     exitVehicleOrView() {
       exitSpecialStates();
     },
+
+    isDrivingVehicle: () => Boolean(activeCar || isRidingBoat),
 
     resetActiveRaceCar() {
       if (!activeCar) return;
